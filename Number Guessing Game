@@ -1,0 +1,28 @@
+import random
+import math
+
+def guess_game(guess, answer):
+    if guess == answer:
+        print('Correct! Congratulations!')
+    if guess < answer:
+        print ('Too low. Try again')
+    if guess > answer:
+        print('Too high. Try again')
+
+def main():
+    print('Hi Welcome to the Yushan Number Guessing Game! Please enter in your choice of a lower and upper bound!\nWe will generate our random number from those bounds.')
+    low = int(input('Enter Lower bound:'))
+    high = int(input('Enter Upper bound:'))
+    answer = random.randint(low, high)
+    tries = math.floor((math.log(high - low, 2))) + 1
+    print('You have ' + str(tries) + ' tries to guess the randomly generated number!')
+    for x in range(tries):
+        guess = int(input('Enter your guess:'))
+        if guess == answer:
+            return guess_game(guess, answer)
+        guess_game(guess, answer)
+        tries_remaining = tries - x - 1
+        print('Tries remaining: ' + str(tries_remaining))
+
+if __name__ == '__main__':
+    main()
